@@ -8,6 +8,10 @@ https://swiftship-fixgit-3600.streamlit.app/
 
 If the app is asleep, click the wake button.
 
+## Walkthrough Video
+
+[Watch the walkthrough (2 min 27 sec)](https://www.loom.com/share/387b71881bb544e48bd8c914375201db)
+
 ## What to Try
 
 1. Review the four KPI cards at the top: Total $ at Risk, SLA Breach Rate, Overcharges Found, and Quarantined Records.
