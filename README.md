@@ -10,7 +10,7 @@ If the app is asleep, click the wake button.
 
 ## Walkthrough Video
 
-[Watch the walkthrough (2 min 27 sec)](https://www.loom.com/share/0304d3c9e76646edb3427550f2d97e79)
+[Watch the walkthrough (2 min 50 sec)](https://www.loom.com/share/0304d3c9e76646edb3427550f2d97e79)
 
 ## What to Try
 
