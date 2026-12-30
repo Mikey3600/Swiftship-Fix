@@ -9,6 +9,7 @@ import pandas as pd
 import streamlit as st
 
 from scripts.make_seed import generate_seed
+from swiftship.actions import ACTIONS, list_quarantine, log_action, read_log, replay_record
 from swiftship.config import DEFAULT_AS_OF
 from swiftship.db import connect_db
 from swiftship.ingest import ingest_folder
@@ -25,6 +26,7 @@ from swiftship.reconcile import (
 )
 
 DB_PATH = Path("swiftship.db")
+AUDIT_PATH = Path("audit.db")
 SEED_DIR = Path("data/seed")
 
 REPORT_FILES = [
@@ -522,6 +524,8 @@ def main() -> None:
                 )
                 selected_rows = event.selection.rows if event and event.selection else []
                 selected_idx = selected_rows[0] if selected_rows else 0
+                if selected_idx >= len(exceptions):
+                    selected_idx = 0
                 selected_exc = exceptions[selected_idx]
 
                 # Side-by-side Record Details
@@ -529,6 +533,18 @@ def main() -> None:
                     f'<div class="nb-section-title">Record Details — {html.escape(selected_exc["order_id"])}</div>',
                     unsafe_allow_html=True,
                 )
+                # Decision buttons, saved to the audit log
+                for column, action in zip(st.columns(3), ACTIONS):
+                    if column.button(action, key=f"act_{action}", use_container_width=True):
+                        log_action(
+                            AUDIT_PATH,
+                            selected_exc["order_id"],
+                            TYPE_LABELS.get(selected_exc["type"], selected_exc["type"]),
+                            SUBTYPE_LABELS.get(selected_exc["subtype"], selected_exc["subtype"]),
+                            action,
+                        )
+                        st.success(f"{action} saved for {selected_exc['order_id']}.")
+
                 details = get_record_details(conn, selected_exc["order_id"])
                 c_erp, c_trk, c_inv = st.columns([1.1, 1.3, 1.3])
 
@@ -601,6 +617,22 @@ def main() -> None:
             else:
                 st.markdown('<div class="nb-empty-box">No exceptions found for the selected filters.</div>', unsafe_allow_html=True)
 
+            st.markdown('<div class="nb-section-title">Audit Log</div>', unsafe_allow_html=True)
+            log_rows = read_log(AUDIT_PATH)
+            if log_rows:
+                log_df = pd.DataFrame(log_rows).rename(
+                    columns={
+                        "logged_at": "Time (UTC)",
+                        "order_id": "Order ID",
+                        "exception_type": "Issue Type",
+                        "reason": "Reason",
+                        "action": "Action",
+                    }
+                )
+                st.dataframe(log_df, use_container_width=True, hide_index=True)
+            else:
+                st.markdown('<div class="nb-empty-box">No actions recorded yet.</div>', unsafe_allow_html=True)
+
         with tab_quarantine:
             st.markdown('<div class="nb-section-title">Quarantined Records</div>', unsafe_allow_html=True)
             quarantine_rows = get_quarantine_records(conn)
@@ -615,6 +647,35 @@ def main() -> None:
                 st.dataframe(q_df, use_container_width=True, hide_index=True)
             else:
                 st.markdown('<div class="nb-empty-box">No records in quarantine.</div>', unsafe_allow_html=True)
+
+            st.markdown('<div class="nb-section-title">Fix and Replay a Record</div>', unsafe_allow_html=True)
+            if "replay_message" in st.session_state:
+                st.success(st.session_state.pop("replay_message"))
+            held = list_quarantine(conn)
+            if held:
+                by_hash = {r["record_hash"]: r for r in held}
+                chosen = st.selectbox(
+                    "Record to fix",
+                    list(by_hash),
+                    format_func=lambda h: f"{by_hash[h]['source']}: {by_hash[h]['reason']}",
+                )
+                edited = st.text_area(
+                    "Correct the values, then replay",
+                    value=by_hash[chosen]["raw_record"],
+                    key=f"edit_{chosen}",
+                    height=120,
+                )
+                if st.button("Replay record"):
+                    ok, message = replay_record(conn, chosen, edited)
+                    if ok:
+                        st.session_state["replay_message"] = message
+                        st.rerun()
+                    else:
+                        st.error(message)
+
+            if st.button("Reset demo data"):
+                _prepare_database.clear()
+                st.rerun()
 
         with tab_reports:
             st.markdown('<div class="nb-section-title">Generated Reports & Draft Emails</div>', unsafe_allow_html=True)
