@@ -15,7 +15,16 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from swiftship.config import VALID_ORDER_STATUSES, VALID_RECORD_TYPES, VALID_TIERS
+from swiftship.config import (
+    CONTRACTED_RATES_USD,
+    VALID_EVENT_TYPES,
+    VALID_ORDER_STATUSES,
+    VALID_RECORD_TYPES,
+    VALID_TIERS,
+)
+
+_EVENT_TYPE_LOOKUP = {et.lower(): et for et in VALID_EVENT_TYPES}
+_VALID_INVOICE_CARRIERS = set(CONTRACTED_RATES_USD.keys())
 from swiftship.db import connect_db
 from swiftship.parsing import (
     normalize_currency,
@@ -61,6 +70,8 @@ def _insert_quarantine(
 def _normalize_order(record: dict[str, Any]) -> tuple[Any, ...]:
     if not isinstance(record, dict):
         raise ValueError(f"Expected object record, got {type(record).__name__}")
+    if None in record:
+        raise ValueError(f"CSV row has extra columns: {record[None]!r}")
 
     order_id = require_non_empty_str(record.get("order_id"), "order_id")
 
@@ -102,22 +113,31 @@ def _normalize_order(record: dict[str, Any]) -> tuple[Any, ...]:
 def _normalize_event(record: dict[str, Any]) -> tuple[Any, ...]:
     if not isinstance(record, dict):
         raise ValueError(f"Expected object record, got {type(record).__name__}")
+    if None in record:
+        raise ValueError(f"CSV row has extra columns: {record[None]!r}")
 
     event_id = require_non_empty_str(record.get("event_id"), "event_id")
     order_id = require_non_empty_str(record.get("order_id"), "order_id")
-    event_type = require_non_empty_str(record.get("event_type"), "event_type")
+    raw_event_type = require_non_empty_str(record.get("event_type"), "event_type")
+    canonical_event_type = _EVENT_TYPE_LOOKUP.get(raw_event_type.lower())
+    if canonical_event_type is None:
+        raise ValueError(f"Unknown event_type: {record.get('event_type')!r}")
     event_time = parse_timestamp(record.get("event_time"), "event_time")
 
-    return (event_id, order_id, event_type, event_time)
+    return (event_id, order_id, canonical_event_type, event_time)
 
 
 def _normalize_invoice(record: dict[str, Any]) -> tuple[Any, ...]:
     if not isinstance(record, dict):
         raise ValueError(f"Expected object record, got {type(record).__name__}")
+    if None in record:
+        raise ValueError(f"CSV row has extra columns: {record[None]!r}")
 
     invoice_id = require_non_empty_str(record.get("invoice_id"), "invoice_id")
     order_id = require_non_empty_str(record.get("order_id"), "order_id")
     carrier = require_non_empty_str(record.get("carrier"), "carrier").upper()
+    if carrier not in _VALID_INVOICE_CARRIERS:
+        raise ValueError(f"Unsupported invoice carrier: {record.get('carrier')!r}")
     amount_cents = to_cents(record.get("amount"), "amount")
     currency = normalize_currency(record.get("currency"), "currency")
     amount_usd_cents = to_usd_cents(amount_cents, currency, "currency")
@@ -137,7 +157,7 @@ def _upsert_order(
 ) -> None:
     try:
         row = _normalize_order(raw_record)
-    except ValueError as exc:
+    except Exception as exc:
         _insert_quarantine(conn, source, raw_record, str(exc), summary)
         return
 
@@ -180,7 +200,7 @@ def _upsert_event(
 ) -> None:
     try:
         row = _normalize_event(raw_record)
-    except ValueError as exc:
+    except Exception as exc:
         _insert_quarantine(conn, source, raw_record, str(exc), summary)
         return
 
@@ -216,7 +236,7 @@ def _upsert_invoice(
 ) -> None:
     try:
         row = _normalize_invoice(raw_record)
-    except ValueError as exc:
+    except Exception as exc:
         _insert_quarantine(conn, source, raw_record, str(exc), summary)
         return
 
@@ -311,6 +331,7 @@ def ingest_folder(folder: str | Path, db_path: str | Path) -> IngestSummary:
                 msg = f"Malformed file {source}: {exc}"
                 summary.file_errors.append(msg)
                 print(msg, file=sys.stderr)
+                _insert_quarantine(conn, source, source, msg, summary)
                 continue
 
             for record in records:

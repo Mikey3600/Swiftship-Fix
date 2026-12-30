@@ -13,6 +13,9 @@ from swiftship.config import FX_RATES
 
 _SLASH_DT_RE = re.compile(r"^\d{2}/\d{2}/\d{4} \d{2}:\d{2}$")
 _MON_DT_RE = re.compile(r"^\d{2}-[A-Za-z]{3}-\d{4} \d{2}:\d{2}$")
+MAX_AMOUNT = Decimal("1000000000")
+MIN_YEAR = 1970
+MAX_YEAR = 2100
 
 
 def require_non_empty_str(value: Any, field_name: str) -> str:
@@ -45,6 +48,8 @@ def to_cents(value: Any, field_name: str = "amount") -> int:
         raise ValueError(f"Invalid {field_name}: {value!r}")
     if dec < 0:
         raise ValueError(f"Negative {field_name}: {value!r}")
+    if dec > MAX_AMOUNT:
+        raise ValueError(f"Amount exceeds maximum allowed ({MAX_AMOUNT:,}) for {field_name}: {value!r}")
     cents = (dec * Decimal("100")).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
     return int(cents)
 
@@ -65,25 +70,28 @@ def parse_timestamp(value: Any, field_name: str = "timestamp") -> str:
     if _SLASH_DT_RE.match(text):
         try:
             dt = datetime.strptime(text, "%d/%m/%Y %H:%M")
-        except ValueError as exc:
+        except (ValueError, OverflowError) as exc:
             raise ValueError(f"Invalid {field_name}: {value!r}") from exc
         dt = dt.replace(tzinfo=timezone.utc)
     elif _MON_DT_RE.match(text):
         try:
             dt = datetime.strptime(text, "%d-%b-%Y %H:%M")
-        except ValueError as exc:
+        except (ValueError, OverflowError) as exc:
             raise ValueError(f"Invalid {field_name}: {value!r}") from exc
         dt = dt.replace(tzinfo=timezone.utc)
     else:
         iso_candidate = text[:-1] + "+00:00" if text.endswith(("Z", "z")) else text
         try:
             dt = datetime.fromisoformat(iso_candidate)
-        except ValueError as exc:
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            else:
+                dt = dt.astimezone(timezone.utc)
+        except (ValueError, OverflowError) as exc:
             raise ValueError(f"Invalid {field_name}: {value!r}") from exc
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
-        else:
-            dt = dt.astimezone(timezone.utc)
+
+    if not (MIN_YEAR <= dt.year <= MAX_YEAR):
+        raise ValueError(f"Out-of-range {field_name}: {value!r}")
 
     return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -91,7 +99,13 @@ def parse_timestamp(value: Any, field_name: str = "timestamp") -> str:
 def serialize_raw_record(record: Any) -> str:
     if isinstance(record, str):
         return record
-    return json.dumps(record, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    if isinstance(record, dict) and any(not isinstance(k, str) for k in record):
+        normalized = {("__extra__" if k is None else str(k)): v for k, v in record.items()}
+        return json.dumps(normalized, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    try:
+        return json.dumps(record, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    except (TypeError, ValueError):
+        return repr(record)
 
 
 def quarantine_hash(source: str, raw_record: str) -> str:

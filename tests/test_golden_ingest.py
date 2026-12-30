@@ -81,7 +81,13 @@ def test_malformed_file_is_reported_not_crash(tmp_path: Path) -> None:
     summary = ingest_folder(data_dir, db_path)
     assert len(summary.file_errors) == 1
     assert "tracking.json" in summary.file_errors[0]
-    assert _table_counts(db_path) == {"orders": 1, "events": 0, "invoices": 1, "quarantine": 0}
+    assert _table_counts(db_path) == {"orders": 1, "events": 0, "invoices": 1, "quarantine": 1}
+    conn = sqlite3.connect(db_path)
+    try:
+        reason = conn.execute("SELECT reason FROM quarantine").fetchone()[0]
+    finally:
+        conn.close()
+    assert "tracking.json" in reason
 
 
 def test_conflicting_duplicate_key_goes_to_quarantine(tmp_path: Path) -> None:
