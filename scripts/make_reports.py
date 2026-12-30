@@ -321,7 +321,6 @@ def _render_customer_update(conn: sqlite3.Connection, as_of: str) -> str:
     ev = json.loads(exc["evidence"])
     details = get_record_details(conn, exc["order_id"])
     events = details["events"]
-    charges = [inv for inv in details["invoices"] if inv["record_type"] == "carrier_charge"]
 
     if exc["subtype"] == "late_delivery":
         status_line = (
@@ -337,14 +336,6 @@ def _render_customer_update(conn: sqlite3.Connection, as_of: str) -> str:
         status_line = (
             f"Your shipment `{exc['order_id']}` has not been recorded as delivered as of `{as_of}`, "
             f"past the promised delivery time of `{ev['promised_at']}`. {latest_line}"
-        )
-
-    inv_note = ""
-    if charges:
-        inv = charges[0]
-        inv_note = (
-            f"Associated carrier invoice `{inv['invoice_id']}` is "
-            f"{_fmt_usd(inv['amount_usd_cents'])}."
         )
 
     due_update = _due_date(as_of, 1)
@@ -368,10 +359,7 @@ def _render_customer_update(conn: sqlite3.Connection, as_of: str) -> str:
         f"- **Carrier:** `{exc['carrier']}`",
         f"- **Service Tier:** `{exc['tier']}`",
         f"- **Promised Delivery:** `{ev['promised_at']}`",
-        f"- **Recorded SLA Exposure / Credit Basis:** {_fmt_usd(exc['impact_cents'])}",
     ]
-    if inv_note:
-        lines.append(f"- **Billing Reference:** {inv_note}")
 
     lines.extend(
         [
@@ -383,8 +371,7 @@ def _render_customer_update(conn: sqlite3.Connection, as_of: str) -> str:
                 f"and will send you a follow-up by `{due_update}`."
             ),
             (
-                f"2. Our billing team will finalize the SLA credit review "
-                f"({_fmt_usd(exc['impact_cents'])}) and confirm next steps by `{due_credit}`."
+                f"2. Our billing team will review whether a credit applies and reply by `{due_credit}`."
             ),
             "",
             "Regards,",

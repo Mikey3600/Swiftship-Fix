@@ -12,13 +12,11 @@ Our tracking feed does not currently list the underlying operational reason for 
 - **Carrier:** `FDX`
 - **Service Tier:** `Enterprise`
 - **Promised Delivery:** `2026-12-28T08:00:00Z`
-- **Recorded SLA Exposure / Credit Basis:** $1,492.25
-- **Billing Reference:** Associated carrier invoice `SEED-INV-0014` is $504.00.
 
 ## What Happens Next
 
 1. Our operations team is confirming the carrier status for `SEED-ORD-012` and will send you a follow-up by `2026-12-31`.
-2. Our billing team will finalize the SLA credit review ($1,492.25) and confirm next steps by `2027-01-04`.
+2. Our billing team will review whether a credit applies and reply by `2027-01-04`.
 
 Regards,
 Swiftship Customer Operations

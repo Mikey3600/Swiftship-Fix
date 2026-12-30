@@ -28,6 +28,7 @@ DB_PATH = Path("swiftship.db")
 SEED_DIR = Path("data/seed")
 
 REPORT_FILES = [
+    ("Customer Handover", Path("CUSTOMER_HANDOVER.md")),
     ("Root-Cause Diagnosis", Path("docs/DIAGNOSIS.md")),
     ("Carrier Dispute Email", Path("docs/emails/carrier_dispute.md")),
     ("Customer Update Email", Path("docs/emails/customer_update.md")),
