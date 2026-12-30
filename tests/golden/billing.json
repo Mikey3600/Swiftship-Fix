@@ -1,0 +1,58 @@
+[
+  {
+    "invoice_id": "INV-1",
+    "order_id": "ORD-001",
+    "carrier": "FDX",
+    "amount": 540,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "INV-2",
+    "order_id": "ORD-002",
+    "carrier": "DHL",
+    "amount": 455,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "INV-3",
+    "order_id": "ORD-003",
+    "carrier": "UPS",
+    "amount": 480,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "INV-4",
+    "order_id": "ORD-004",
+    "carrier": "FDX",
+    "amount": 500,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "INV-5",
+    "order_id": "ORD-005",
+    "carrier": "DHL",
+    "amount": 450,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "INV-6",
+    "order_id": "ORD-005",
+    "carrier": "DHL",
+    "amount": 450,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "INV-7",
+    "order_id": "ORD-999",
+    "carrier": "UPS",
+    "amount": 100,
+    "currency": "EUR",
+    "record_type": "carrier_charge"
+  }
+]

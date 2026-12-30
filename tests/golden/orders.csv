@@ -1,0 +1,8 @@
+order_id,tier,carrier,value,currency,promised_at,status
+ORD-001,Enterprise,FDX,10000,USD,2026-12-20T18:00:00Z,active
+ORD-002,Standard,DHL,2000,USD,22/12/2026 18:00,active
+ORD-003,Standard,UPS,3000,USD,05-Jan-2027 18:00,active
+ORD-004,Standard,FDX,800,USD,2026-12-24T18:00:00Z,cancelled
+ORD-005,Standard,DHL,1000,USD,2027-01-05T18:00:00Z,active
+ORD-006,Standard,UPS,700,USD,not-a-date,active
+ORD-001,Enterprise,FDX,10000,USD,2026-12-20T18:00:00Z,active

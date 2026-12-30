@@ -1,0 +1,618 @@
+[
+  {
+    "invoice_id": "SEED-INV-0001",
+    "order_id": "SEED-ORD-001",
+    "carrier": "DHL",
+    "amount": 521.0,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0002",
+    "order_id": "SEED-ORD-002",
+    "carrier": "UPS",
+    "amount": 436.36,
+    "currency": "EUR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0003",
+    "order_id": "SEED-ORD-002",
+    "carrier": "UPS",
+    "amount": 436.36,
+    "currency": "EUR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0004",
+    "order_id": "SEED-ORD-003",
+    "carrier": "FDX",
+    "amount": 400.0,
+    "currency": "GBP",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0005",
+    "order_id": "SEED-ORD-004",
+    "carrier": "DHL",
+    "amount": 37500.0,
+    "currency": "INR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0006",
+    "order_id": "SEED-ORD-005",
+    "carrier": "UPS",
+    "amount": 480.0,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0007",
+    "order_id": "SEED-ORD-006",
+    "carrier": "FDX",
+    "amount": 454.55,
+    "currency": "EUR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0008",
+    "order_id": "SEED-ORD-007",
+    "carrier": "DHL",
+    "amount": 360.0,
+    "currency": "GBP",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0009",
+    "order_id": "SEED-ORD-008",
+    "carrier": "UPS",
+    "amount": 42583.33,
+    "currency": "INR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0010",
+    "order_id": "SEED-ORD-009",
+    "carrier": "FDX",
+    "amount": 500.0,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0011",
+    "order_id": "SEED-ORD-009",
+    "carrier": "FDX",
+    "amount": 500.0,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0012",
+    "order_id": "SEED-ORD-010",
+    "carrier": "FDX",
+    "amount": 454.55,
+    "currency": "EUR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0013",
+    "order_id": "SEED-ORD-011",
+    "carrier": "UPS",
+    "amount": 384.0,
+    "currency": "GBP",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0014",
+    "order_id": "SEED-ORD-012",
+    "carrier": "FDX",
+    "amount": 42000.0,
+    "currency": "INR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0015",
+    "order_id": "SEED-ORD-013",
+    "carrier": "DHL",
+    "amount": 450.0,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0016",
+    "order_id": "SEED-ORD-014",
+    "carrier": "UPS",
+    "amount": 436.36,
+    "currency": "EUR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0017",
+    "order_id": "SEED-ORD-015",
+    "carrier": "FDX",
+    "amount": 420.8,
+    "currency": "GBP",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0018",
+    "order_id": "SEED-ORD-016",
+    "carrier": "DHL",
+    "amount": 37500.0,
+    "currency": "INR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0019",
+    "order_id": "SEED-ORD-017",
+    "carrier": "UPS",
+    "amount": 480.0,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0020",
+    "order_id": "SEED-ORD-018",
+    "carrier": "FDX",
+    "amount": 454.55,
+    "currency": "EUR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0021",
+    "order_id": "SEED-ORD-019",
+    "carrier": "DHL",
+    "amount": 360.0,
+    "currency": "GBP",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0022",
+    "order_id": "SEED-ORD-020",
+    "carrier": "UPS",
+    "amount": 40000.0,
+    "currency": "INR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0023",
+    "order_id": "SEED-ORD-021",
+    "carrier": "FDX",
+    "amount": 500.0,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0024",
+    "order_id": "SEED-ORD-022",
+    "carrier": "DHL",
+    "amount": 456.36,
+    "currency": "EUR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0025",
+    "order_id": "SEED-ORD-023",
+    "carrier": "UPS",
+    "amount": 387.2,
+    "currency": "GBP",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0026",
+    "order_id": "SEED-ORD-023",
+    "carrier": "UPS",
+    "amount": 387.2,
+    "currency": "GBP",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0027",
+    "order_id": "SEED-ORD-024",
+    "carrier": "FDX",
+    "amount": 41666.67,
+    "currency": "INR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0028",
+    "order_id": "SEED-ORD-025",
+    "carrier": "FDX",
+    "amount": 500.0,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0029",
+    "order_id": "SEED-ORD-026",
+    "carrier": "UPS",
+    "amount": 436.36,
+    "currency": "EUR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0030",
+    "order_id": "SEED-ORD-027",
+    "carrier": "FDX",
+    "amount": 400.0,
+    "currency": "GBP",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0031",
+    "order_id": "SEED-ORD-028",
+    "carrier": "DHL",
+    "amount": 37500.0,
+    "currency": "INR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0032",
+    "order_id": "SEED-ORD-029",
+    "carrier": "UPS",
+    "amount": 511.0,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0033",
+    "order_id": "SEED-ORD-030",
+    "carrier": "FDX",
+    "amount": 454.55,
+    "currency": "EUR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0034",
+    "order_id": "SEED-ORD-031",
+    "carrier": "DHL",
+    "amount": 360.0,
+    "currency": "GBP",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0035",
+    "order_id": "SEED-ORD-032",
+    "carrier": "UPS",
+    "amount": 40000.0,
+    "currency": "INR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0036",
+    "order_id": "SEED-ORD-033",
+    "carrier": "FDX",
+    "amount": 500.0,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0037",
+    "order_id": "SEED-ORD-034",
+    "carrier": "DHL",
+    "amount": 412.73,
+    "currency": "EUR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0038",
+    "order_id": "SEED-ORD-035",
+    "carrier": "UPS",
+    "amount": 384.0,
+    "currency": "GBP",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0039",
+    "order_id": "SEED-ORD-036",
+    "carrier": "FDX",
+    "amount": 43083.33,
+    "currency": "INR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0040",
+    "order_id": "SEED-ORD-037",
+    "carrier": "DHL",
+    "amount": 450.0,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0041",
+    "order_id": "SEED-ORD-038",
+    "carrier": "UPS",
+    "amount": 436.36,
+    "currency": "EUR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0042",
+    "order_id": "SEED-ORD-039",
+    "carrier": "FDX",
+    "amount": 400.0,
+    "currency": "GBP",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0043",
+    "order_id": "SEED-ORD-040",
+    "carrier": "DHL",
+    "amount": 37500.0,
+    "currency": "INR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0044",
+    "order_id": "SEED-ORD-041",
+    "carrier": "UPS",
+    "amount": 480.0,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0045",
+    "order_id": "SEED-ORD-042",
+    "carrier": "FDX",
+    "amount": 454.55,
+    "currency": "EUR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0046",
+    "order_id": "SEED-ORD-043",
+    "carrier": "DHL",
+    "amount": 376.8,
+    "currency": "GBP",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0047",
+    "order_id": "SEED-ORD-044",
+    "carrier": "UPS",
+    "amount": 40000.0,
+    "currency": "INR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0048",
+    "order_id": "SEED-ORD-045",
+    "carrier": "FDX",
+    "amount": 504.0,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0049",
+    "order_id": "SEED-ORD-046",
+    "carrier": "DHL",
+    "amount": 409.09,
+    "currency": "EUR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0050",
+    "order_id": "SEED-ORD-047",
+    "carrier": "UPS",
+    "amount": 384.0,
+    "currency": "GBP",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0051",
+    "order_id": "SEED-ORD-048",
+    "carrier": "FDX",
+    "amount": 41666.67,
+    "currency": "INR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0052",
+    "order_id": "SEED-ORD-049",
+    "carrier": "DHL",
+    "amount": 450.0,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0053",
+    "order_id": "SEED-ORD-050",
+    "carrier": "UPS",
+    "amount": 484.55,
+    "currency": "EUR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0054",
+    "order_id": "SEED-ORD-051",
+    "carrier": "FDX",
+    "amount": 400.0,
+    "currency": "GBP",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0055",
+    "order_id": "SEED-ORD-052",
+    "carrier": "DHL",
+    "amount": 37500.0,
+    "currency": "INR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0056",
+    "order_id": "SEED-ORD-053",
+    "carrier": "UPS",
+    "amount": 480.0,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0057",
+    "order_id": "SEED-ORD-054",
+    "carrier": "FDX",
+    "amount": 454.55,
+    "currency": "EUR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0058",
+    "order_id": "SEED-ORD-055",
+    "carrier": "DHL",
+    "amount": 360.0,
+    "currency": "GBP",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0059",
+    "order_id": "SEED-ORD-056",
+    "carrier": "UPS",
+    "amount": 40333.33,
+    "currency": "INR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0060",
+    "order_id": "SEED-ORD-057",
+    "carrier": "FDX",
+    "amount": 542.0,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0061",
+    "order_id": "SEED-ORD-058",
+    "carrier": "DHL",
+    "amount": 409.09,
+    "currency": "EUR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0062",
+    "order_id": "SEED-ORD-059",
+    "carrier": "UPS",
+    "amount": 384.0,
+    "currency": "GBP",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0063",
+    "order_id": "SEED-ORD-060",
+    "carrier": "FDX",
+    "amount": 41666.67,
+    "currency": "INR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0064",
+    "order_id": "SEED-ORD-061",
+    "carrier": "DHL",
+    "amount": 450.0,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0065",
+    "order_id": "SEED-ORD-062",
+    "carrier": "UPS",
+    "amount": 436.36,
+    "currency": "EUR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0066",
+    "order_id": "SEED-ORD-063",
+    "carrier": "FDX",
+    "amount": 400.0,
+    "currency": "GBP",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0067",
+    "order_id": "SEED-ORD-064",
+    "carrier": "DHL",
+    "amount": 40583.33,
+    "currency": "INR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0068",
+    "order_id": "SEED-ORD-004",
+    "carrier": "DHL",
+    "amount": 200,
+    "currency": "GBP",
+    "record_type": "refund_claim"
+  },
+  {
+    "invoice_id": "SEED-INV-0069",
+    "order_id": "SEED-ORD-010",
+    "carrier": "DHL",
+    "amount": 75,
+    "currency": "EUR",
+    "record_type": "refund_claim"
+  },
+  {
+    "invoice_id": "SEED-INV-0070",
+    "order_id": "SEED-ORD-016",
+    "carrier": "DHL",
+    "amount": 120,
+    "currency": "EUR",
+    "record_type": "refund_claim"
+  },
+  {
+    "invoice_id": "SEED-INV-0071",
+    "order_id": "SEED-ORD-022",
+    "carrier": "DHL",
+    "amount": 75,
+    "currency": "EUR",
+    "record_type": "refund_claim"
+  },
+  {
+    "invoice_id": "SEED-INV-0072",
+    "order_id": "ORPHAN-BIL-001",
+    "carrier": "DHL",
+    "amount": 480,
+    "currency": "EUR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0073",
+    "order_id": "ORPHAN-BIL-002",
+    "carrier": "UPS",
+    "amount": 250,
+    "currency": "GBP",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0074",
+    "order_id": "ORPHAN-BIL-003",
+    "carrier": "FDX",
+    "amount": 100,
+    "currency": "INR",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-INV-0075",
+    "order_id": "ORPHAN-BIL-004",
+    "carrier": "DHL",
+    "amount": 480,
+    "currency": "USD",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-BAD-INV-1",
+    "order_id": "SEED-ORD-002",
+    "carrier": "UPS",
+    "amount": 300,
+    "currency": "XYZ",
+    "record_type": "carrier_charge"
+  },
+  {
+    "invoice_id": "SEED-BAD-INV-2",
+    "order_id": "SEED-ORD-003",
+    "carrier": "FDX",
+    "amount": 500,
+    "currency": "USD",
+    "record_type": "unknown_type"
+  }
+]
