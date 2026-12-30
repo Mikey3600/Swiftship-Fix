@@ -1,4 +1,4 @@
-"""Cinematic Dark Mode Streamlit dashboard for Swiftship logistics reconciliation."""
+"""Single-screen Neo-Brutalist Streamlit dashboard for Swiftship logistics reconciliation."""
 
 from __future__ import annotations
 
@@ -54,360 +54,263 @@ SUBTYPE_LABELS = {
     "event_on_cancelled_order": "Event On Cancelled Order",
 }
 
-CINEMATIC_DARK_CSS = """
+NEO_BRUTALIST_CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
-
-@keyframes livePulse {
-    0%   { opacity: 1; transform: scale(1); }
-    50%  { opacity: 0.45; transform: scale(0.85); }
-    100% { opacity: 1; transform: scale(1); }
-}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap');
 
 html, body, .stApp, [class*="css"] {
-    font-family: 'Inter', sans-serif !important;
-    color: #FFFFFF;
+    font-family: 'DM Sans', sans-serif !important;
+    color: #000000;
 }
 
 .stApp {
-    background-color: #050505;
-    background-image:
-        radial-gradient(640px 280px at 18% 0%, rgba(124, 58, 237, 0.20), transparent 65%),
-        radial-gradient(520px 240px at 85% 4%, rgba(6, 182, 212, 0.12), transparent 60%);
-    background-attachment: fixed;
+    background-color: #f4f4f5;
+}
+
+h1, h2, h3, h4, .nb-title, .nb-kpi-value, .nb-section-title {
+    font-family: 'Space Grotesk', sans-serif !important;
+    letter-spacing: -0.025em;
 }
 
 /* Sidebar */
 section[data-testid="stSidebar"] {
-    background-color: rgba(17, 17, 17, 0.85);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #ffffff;
+    border-right: 2px solid #000000;
 }
 
 section[data-testid="stSidebar"] [data-testid="stSelectbox"] > div > div {
-    background-color: rgba(17, 17, 17, 0.78);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #ffffff;
+    border: 2px solid #000000;
     border-radius: 0.5rem;
-    color: #FFFFFF;
-    box-shadow: none;
-    transition: border-color 0.2s ease;
+    box-shadow: 4px 4px 0px 0px #000000;
 }
 
-section[data-testid="stSidebar"] [data-testid="stSelectbox"] > div > div:hover {
-    border-color: rgba(6, 182, 212, 0.6);
-}
-
-.cd-sidebar-label {
+.nb-sidebar-heading {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 0.75rem;
+    font-size: 1.05rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.18em;
-    color: #999999;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding-bottom: 0.55rem;
+    letter-spacing: 0.02em;
+    border-bottom: 2px solid #000000;
+    padding-bottom: 0.4rem;
     margin-bottom: 1rem;
 }
 
-/* Sticky Top Header */
-.cd-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background-color: rgba(17, 17, 17, 0.82);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 0.75rem;
-    padding: 1.05rem 1.4rem;
-    margin-bottom: 1.25rem;
+/* Header Banner */
+.nb-header {
+    background-color: #ffe17c;
+    background-image: radial-gradient(rgba(0, 0, 0, 0.10) 1.5px, transparent 1.5px);
+    background-size: 32px 32px;
+    border: 2px solid #000000;
+    box-shadow: 8px 8px 0px 0px #000000;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
-    overflow: hidden;
 }
 
-.cd-header::before {
-    content: "";
-    position: absolute;
-    inset: -40% auto auto -10%;
-    width: 320px;
-    height: 180px;
-    background: #7C3AED;
-    filter: blur(85px);
-    opacity: 0.22;
-    pointer-events: none;
-}
-
-.cd-brand-row {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    margin-bottom: 0.2rem;
-    position: relative;
-}
-
-.cd-live-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 999px;
-    background-color: #EF4444;
-    display: inline-block;
-    animation: livePulse 1.6s ease-in-out infinite;
-}
-
-.cd-brand {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 0.78rem;
+.nb-title {
+    font-size: 2rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: #999999;
-}
-
-.cd-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 1.65rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: -0.02em;
     line-height: 1.1;
     margin: 0;
-    color: #FFFFFF;
-    position: relative;
+    color: #000000;
 }
 
-.cd-pill {
-    background-color: rgba(5, 5, 5, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+.nb-subtitle {
+    font-size: 0.92rem;
+    font-weight: 500;
+    margin: 0.35rem 0 0 0;
+    color: #171e19;
+}
+
+.nb-pill {
+    background-color: #ffffff;
+    color: #000000;
+    border: 2px solid #000000;
     border-radius: 999px;
-    padding: 0.38rem 0.9rem;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #FFFFFF;
+    box-shadow: 4px 4px 0px 0px #000000;
+    padding: 0.4rem 0.95rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
     white-space: nowrap;
-    position: relative;
 }
 
 /* KPI Cards */
-.cd-kpi-card {
-    position: relative;
-    background-color: rgba(17, 17, 17, 0.78);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 0.75rem;
-    padding: 1.05rem 1.15rem;
+.nb-kpi-card {
+    border: 2px solid #000000;
+    box-shadow: 4px 4px 0px 0px #000000;
+    padding: 1rem 1.1rem;
     min-height: 112px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     margin-bottom: 0.75rem;
-    box-shadow: none;
-    overflow: hidden;
-    transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-.cd-kpi-card:hover {
-    border-color: rgba(255, 255, 255, 0.22);
-    transform: translateY(-1px);
-}
+.nb-kpi-yellow { background-color: #ffe17c; color: #000000; }
+.nb-kpi-white  { background-color: #ffffff; color: #000000; }
+.nb-kpi-sage   { background-color: #b7c6c2; color: #000000; }
+.nb-kpi-dark   { background-color: #171e19; color: #ffffff; }
 
-.cd-kpi-glow::before {
-    content: "";
-    position: absolute;
-    right: -30px;
-    top: -30px;
-    width: 110px;
-    height: 110px;
-    background: #7C3AED;
-    filter: blur(48px);
-    opacity: 0.26;
-    pointer-events: none;
-}
-
-.cd-kpi-label {
-    font-size: 0.7rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
-    color: #999999;
-    position: relative;
-}
-
-.cd-kpi-value {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 1.7rem;
+.nb-kpi-label {
+    font-size: 0.8rem;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    opacity: 0.9;
+}
+
+.nb-kpi-value {
+    font-size: 1.75rem;
+    font-weight: 700;
     line-height: 1.15;
-    color: #FFFFFF;
     margin-top: 0.35rem;
-    position: relative;
 }
 
-.cd-kpi-meta {
-    font-size: 0.76rem;
-    color: #999999;
-    margin-top: 0.28rem;
-    position: relative;
+.nb-kpi-meta {
+    font-size: 0.78rem;
+    font-weight: 500;
+    margin-top: 0.25rem;
+    opacity: 0.88;
 }
 
-.cd-accent-cyan { color: #06B6D4; }
-.cd-accent-pink { color: #EC4899; }
-.cd-accent-purple { color: #A78BFA; }
-
-/* Section Labels */
-.cd-section-label {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 0.74rem;
+/* Section Cards & Containers */
+.nb-section-title {
+    font-size: 1.1rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
-    color: #999999;
-    margin: 0.85rem 0 0.5rem 0;
+    margin: 0.6rem 0 0.5rem 0;
+    color: #000000;
 }
 
-/* Panels & Key-Value Table */
-.cd-panel {
-    background-color: rgba(17, 17, 17, 0.78);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 0.75rem;
-    padding: 0.85rem 1rem;
+.nb-panel {
+    background-color: #ffffff;
+    border: 2px solid #000000;
+    box-shadow: 4px 4px 0px 0px #000000;
+    padding: 0.9rem 1rem;
     margin-bottom: 0.75rem;
 }
 
-.cd-kv-table {
+.nb-kv-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.86rem;
+    font-size: 0.88rem;
 }
 
-.cd-kv-table tr {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+.nb-kv-table tr {
+    border-bottom: 1.5px solid #000000;
 }
 
-.cd-kv-table tr:last-child {
+.nb-kv-table tr:last-child {
     border-bottom: none;
 }
 
-.cd-kv-table th {
+.nb-kv-table th {
     text-align: left;
-    font-size: 0.72rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: #999999;
-    padding: 0.45rem 0.5rem 0.45rem 0;
-    width: 44%;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    padding: 0.42rem 0.5rem 0.42rem 0;
+    width: 42%;
+    color: #171e19;
 }
 
-.cd-kv-table td {
+.nb-kv-table td {
     text-align: right;
     font-weight: 500;
-    color: #FFFFFF;
-    padding: 0.45rem 0;
+    padding: 0.42rem 0;
+    color: #000000;
     word-break: break-word;
 }
 
-.cd-alert {
-    background-color: rgba(124, 58, 237, 0.14);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(236, 72, 153, 0.55);
-    border-radius: 0.75rem;
-    padding: 0.9rem 1rem;
-    color: #FFFFFF;
+.nb-alert {
+    background-color: #ffe17c;
+    color: #000000;
+    border: 2px solid #000000;
+    box-shadow: 4px 4px 0px 0px #000000;
+    padding: 0.85rem 1rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.nb-empty-box {
+    background-color: #f4f4f5;
+    color: #171e19;
+    border: 2px solid #000000;
+    padding: 0.75rem 0.9rem;
+    font-weight: 500;
     font-size: 0.88rem;
-    font-weight: 600;
 }
 
-.cd-empty {
-    background-color: rgba(17, 17, 17, 0.68);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 0.75rem;
-    padding: 0.8rem 0.95rem;
-    color: #999999;
-    font-size: 0.86rem;
-}
-
-/* Primary Buttons & Download Buttons */
+/* Buttons & Download Buttons */
 .stButton > button,
 .stDownloadButton > button {
-    background: linear-gradient(to right, #06B6D4, #EC4899) !important;
-    color: #FFFFFF !important;
-    border: 1px solid rgba(255, 255, 255, 0.15) !important;
-    border-radius: 0.6rem !important;
-    box-shadow: none !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #000000 !important;
+    border-radius: 0.75rem !important;
+    box-shadow: 4px 4px 0px 0px #000000 !important;
     font-family: 'Space Grotesk', sans-serif !important;
-    font-size: 0.78rem !important;
     font-weight: 700 !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.08em !important;
-    padding: 0.5rem 1rem !important;
-    transition: transform 0.2s ease, opacity 0.2s ease !important;
+    padding: 0.45rem 1rem !important;
+    transition: transform 0.08s ease, box-shadow 0.08s ease !important;
 }
 
 .stButton > button:hover,
 .stDownloadButton > button:hover {
-    transform: scale(1.02) !important;
-    opacity: 0.94 !important;
+    transform: translate(4px, 4px) !important;
     box-shadow: none !important;
+    background-color: #171e19 !important;
+    color: #ffffff !important;
+}
+
+.stButton > button:focus,
+.stDownloadButton > button:focus {
+    box-shadow: 4px 4px 0px 0px #000000 !important;
+    outline: none !important;
 }
 
 /* Tabs */
 div[data-baseweb="tab-list"] {
     gap: 0.5rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding-bottom: 0.55rem;
-    margin: 0.75rem 0 1rem 0;
+    border-bottom: 2px solid #000000;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
 }
 
 button[data-baseweb="tab"] {
-    background-color: rgba(17, 17, 17, 0.78) !important;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    color: #999999 !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    border-radius: 0.55rem !important;
-    box-shadow: none !important;
-    padding: 0.45rem 0.95rem !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+    border-radius: 0.5rem !important;
+    box-shadow: 4px 4px 0px 0px #000000 !important;
+    padding: 0.45rem 1rem !important;
     font-family: 'Space Grotesk', sans-serif !important;
-    font-size: 0.74rem !important;
     font-weight: 700 !important;
-    letter-spacing: 0.12em !important;
-    transition: color 0.2s ease, border-color 0.2s ease !important;
 }
 
 button[data-baseweb="tab"][aria-selected="true"] {
-    color: #FFFFFF !important;
-    border-color: rgba(6, 182, 212, 0.65) !important;
-    background-color: rgba(17, 17, 17, 0.96) !important;
+    background-color: #ffe17c !important;
+    color: #000000 !important;
 }
 
-/* Dataframes, Bordered Containers & Expanders */
+/* Dataframes & Bordered Containers */
 div[data-testid="stDataFrame"],
-div[data-testid="stVerticalBlockBorderWrapper"],
-div[data-testid="stExpander"] {
-    background-color: rgba(17, 17, 17, 0.78) !important;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    border-radius: 0.75rem !important;
-    box-shadow: none !important;
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    border: 2px solid #000000 !important;
+    box-shadow: 4px 4px 0px 0px #000000 !important;
+    background-color: #ffffff !important;
+    border-radius: 0 !important;
 }
 
 div[data-testid="stExpander"] {
+    border: 2px solid #000000 !important;
+    box-shadow: 4px 4px 0px 0px #000000 !important;
+    background-color: #ffffff !important;
+    border-radius: 0 !important;
     margin-bottom: 0.75rem;
 }
 </style>
@@ -418,14 +321,12 @@ def _usd(cents: int) -> str:
     return f"${cents / 100:,.2f}"
 
 
-def _kpi_card(label: str, value: str, meta: str, accent_cls: str = "", glow: bool = False) -> str:
-    glow_cls = " cd-kpi-glow" if glow else ""
-    val_cls = f" {accent_cls}" if accent_cls else ""
+def _kpi_card(label: str, value: str, meta: str, variant: str) -> str:
     return (
-        f'<div class="cd-kpi-card{glow_cls}">'
-        f'<div class="cd-kpi-label">{html.escape(label)}</div>'
-        f'<div class="cd-kpi-value{val_cls}">{html.escape(value)}</div>'
-        f'<div class="cd-kpi-meta">{html.escape(meta)}</div>'
+        f'<div class="nb-kpi-card nb-kpi-{variant}">'
+        f'<div class="nb-kpi-label">{html.escape(label)}</div>'
+        f'<div class="nb-kpi-value">{html.escape(value)}</div>'
+        f'<div class="nb-kpi-meta">{html.escape(meta)}</div>'
         f"</div>"
     )
 
@@ -435,7 +336,7 @@ def _kv_table(rows: list[tuple[str, str]]) -> str:
         f"<tr><th>{html.escape(k)}</th><td>{html.escape(v)}</td></tr>"
         for k, v in rows
     )
-    return f'<div class="cd-panel"><table class="cd-kv-table">{body}</table></div>'
+    return f'<div class="nb-panel"><table class="nb-kv-table">{body}</table></div>'
 
 
 @st.cache_resource
@@ -454,21 +355,18 @@ def _prepare_database() -> str:
 
 
 def main() -> None:
-    st.set_page_config(page_title="SWIFTSHIP // Reconciliation", layout="wide")
-    st.markdown(CINEMATIC_DARK_CSS, unsafe_allow_html=True)
+    st.set_page_config(page_title="Swiftship Reconciliation", layout="wide")
+    st.markdown(NEO_BRUTALIST_CSS, unsafe_allow_html=True)
 
-    # Sticky top header bar
+    # Header bar
     st.markdown(
         f"""
-        <div class="cd-header">
+        <div class="nb-header">
             <div>
-                <div class="cd-brand-row">
-                    <span class="cd-live-dot"></span>
-                    <span class="cd-brand">SWIFTSHIP</span>
-                </div>
-                <h1 class="cd-title">LOGISTICS RECONCILIATION</h1>
+                <h1 class="nb-title">Swiftship Reconciliation</h1>
+                <p class="nb-subtitle">Reporting currency: USD &nbsp;|&nbsp; Source: SQLite ledger</p>
             </div>
-            <div class="cd-pill">AS_OF &nbsp; {html.escape(DEFAULT_AS_OF)}</div>
+            <div class="nb-pill">as_of: {html.escape(DEFAULT_AS_OF)}</div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -481,7 +379,7 @@ def main() -> None:
 
         # Sidebar filters
         with st.sidebar:
-            st.markdown('<div class="cd-sidebar-label">Filters</div>', unsafe_allow_html=True)
+            st.markdown('<div class="nb-sidebar-heading">Filters</div>', unsafe_allow_html=True)
             carrier = st.selectbox("Carrier", ["All", *options["carriers"]])
             tier = st.selectbox("Customer Tier", ["All", *options["tiers"]])
             type_choices = ["All", *options["types"]]
@@ -491,16 +389,15 @@ def main() -> None:
                 format_func=lambda t: "All" if t == "All" else TYPE_LABELS.get(t, t),
             )
 
-        # KPI Row (4 glassmorphic cards)
+        # KPI Row (from reconcile functions)
         kpis = get_kpis(conn, carrier=carrier, tier=tier, exc_type=exc_type)
         k1, k2, k3, k4 = st.columns(4)
         k1.markdown(
             _kpi_card(
                 "Total $ at Risk",
                 _usd(kpis["total_at_risk_cents"]),
-                "Filtered exposure (USD)",
-                accent_cls="cd-accent-cyan",
-                glow=True,
+                "Filtered reconciliation exposure",
+                "yellow",
             ),
             unsafe_allow_html=True,
         )
@@ -509,7 +406,7 @@ def main() -> None:
                 "SLA Breach Rate",
                 f"{kpis['sla_breach_rate'] * 100:.1f}%",
                 f"{kpis['breached_orders']} of {kpis['non_cancelled_orders']} active orders",
-                accent_cls="cd-accent-purple",
+                "white",
             ),
             unsafe_allow_html=True,
         )
@@ -518,7 +415,7 @@ def main() -> None:
                 "Overcharges Found",
                 _usd(kpis["overcharge_cents"]),
                 f"{kpis['overcharge_count']} billing exception(s)",
-                accent_cls="cd-accent-pink",
+                "sage",
             ),
             unsafe_allow_html=True,
         )
@@ -527,15 +424,15 @@ def main() -> None:
                 "Quarantined Records",
                 str(kpis["quarantine_count"]),
                 "Held from reconciliation",
-                glow=True,
+                "dark",
             ),
             unsafe_allow_html=True,
         )
 
-        # Charts row (2 side-by-side dark charts)
+        # Compact side-by-side bar charts
         chart_left, chart_right = st.columns(2)
         with chart_left:
-            st.markdown('<div class="cd-section-label">Dollar Impact by Issue Type</div>', unsafe_allow_html=True)
+            st.markdown('<div class="nb-section-title">Dollar Impact by Issue Type</div>', unsafe_allow_html=True)
             with st.container(border=True):
                 by_type = get_by_type(conn, carrier=carrier, tier=tier, exc_type=exc_type)
                 positive_type = {k: v for k, v in by_type.items() if v > 0}
@@ -546,12 +443,12 @@ def main() -> None:
                             "USD": [v / 100.0 for v in positive_type.values()],
                         }
                     ).set_index("Issue Type")
-                    st.bar_chart(type_chart_df, color="#06B6D4", height=230)
+                    st.bar_chart(type_chart_df, color="#ffe17c", height=220)
                 else:
-                    st.markdown('<div class="cd-empty">No dollar impact for current filters.</div>', unsafe_allow_html=True)
+                    st.markdown('<div class="nb-empty-box">No dollar impact for current filters.</div>', unsafe_allow_html=True)
 
         with chart_right:
-            st.markdown('<div class="cd-section-label">Dollar Impact by Carrier</div>', unsafe_allow_html=True)
+            st.markdown('<div class="nb-section-title">Dollar Impact by Carrier</div>', unsafe_allow_html=True)
             with st.container(border=True):
                 by_carrier = get_by_carrier(conn, carrier=carrier, tier=tier, exc_type=exc_type)
                 if by_carrier:
@@ -561,17 +458,16 @@ def main() -> None:
                             "USD": [v / 100.0 for v in by_carrier.values()],
                         }
                     ).set_index("Carrier")
-                    st.bar_chart(carrier_chart_df, color="#EC4899", height=230)
+                    st.bar_chart(carrier_chart_df, color="#171e19", height=220)
                 else:
-                    st.markdown('<div class="cd-empty">No carrier dollar impact for current filters.</div>', unsafe_allow_html=True)
+                    st.markdown('<div class="nb-empty-box">No carrier dollar impact for current filters.</div>', unsafe_allow_html=True)
 
-        # Tabs
         tab_main, tab_quarantine, tab_reports = st.tabs(
-            ["EXCEPTIONS & TOP 3 FIXES", "QUARANTINE", "REPORTS & EMAILS"]
+            ["Exceptions & Top 3 Fixes", "Quarantine", "Reports & Emails"]
         )
 
         with tab_main:
-            st.markdown('<div class="cd-section-label">Top 3 Fixes by Dollar Impact</div>', unsafe_allow_html=True)
+            st.markdown('<div class="nb-section-title">Top 3 Fixes by Dollar Impact</div>', unsafe_allow_html=True)
             top_fixes = get_top_fixes(conn, limit=3, carrier=carrier, tier=tier, exc_type=exc_type)
             if top_fixes:
                 top_df = pd.DataFrame(
@@ -586,12 +482,12 @@ def main() -> None:
                 )
                 st.dataframe(top_df, use_container_width=True, hide_index=True)
             else:
-                st.markdown('<div class="cd-empty">No exceptions match the current filters.</div>', unsafe_allow_html=True)
+                st.markdown('<div class="nb-empty-box">No exceptions match the current filters.</div>', unsafe_allow_html=True)
 
             exceptions = get_exceptions(conn, carrier=carrier, tier=tier, exc_type=exc_type)
             head_col, dl_col = st.columns([3, 1])
             with head_col:
-                st.markdown('<div class="cd-section-label">Exceptions</div>', unsafe_allow_html=True)
+                st.markdown('<div class="nb-section-title">Exceptions</div>', unsafe_allow_html=True)
 
             if exceptions:
                 exc_df = pd.DataFrame(
@@ -627,9 +523,9 @@ def main() -> None:
                 selected_idx = selected_rows[0] if selected_rows else 0
                 selected_exc = exceptions[selected_idx]
 
-                # Record Details Panel
+                # Side-by-side Record Details
                 st.markdown(
-                    f'<div class="cd-section-label">Record Details // {html.escape(selected_exc["order_id"])}</div>',
+                    f'<div class="nb-section-title">Record Details — {html.escape(selected_exc["order_id"])}</div>',
                     unsafe_allow_html=True,
                 )
                 details = get_record_details(conn, selected_exc["order_id"])
@@ -639,7 +535,7 @@ def main() -> None:
                     st.markdown("**ERP Order**")
                     if details["order"] is None:
                         st.markdown(
-                            f'<div class="cd-alert">ORPHAN RECORD: Missing ERP order for '
+                            f'<div class="nb-alert">ORPHAN ALERT: Missing ERP order record for '
                             f'{html.escape(selected_exc["order_id"])}.</div>',
                             unsafe_allow_html=True,
                         )
@@ -664,7 +560,7 @@ def main() -> None:
                     st.markdown("**Tracking Events**")
                     if not details["events"]:
                         st.markdown(
-                            f'<div class="cd-empty">No tracking events found for '
+                            f'<div class="nb-empty-box">No tracking events found for '
                             f'{html.escape(selected_exc["order_id"])}.</div>',
                             unsafe_allow_html=True,
                         )
@@ -681,7 +577,7 @@ def main() -> None:
                     st.markdown("**Billing Records**")
                     if not details["invoices"]:
                         st.markdown(
-                            f'<div class="cd-empty">No billing records found for '
+                            f'<div class="nb-empty-box">No billing records found for '
                             f'{html.escape(selected_exc["order_id"])}.</div>',
                             unsafe_allow_html=True,
                         )
@@ -702,10 +598,10 @@ def main() -> None:
                             hide_index=True,
                         )
             else:
-                st.markdown('<div class="cd-empty">No exceptions found for the selected filters.</div>', unsafe_allow_html=True)
+                st.markdown('<div class="nb-empty-box">No exceptions found for the selected filters.</div>', unsafe_allow_html=True)
 
         with tab_quarantine:
-            st.markdown('<div class="cd-section-label">Quarantined Records</div>', unsafe_allow_html=True)
+            st.markdown('<div class="nb-section-title">Quarantined Records</div>', unsafe_allow_html=True)
             quarantine_rows = get_quarantine_records(conn)
             if quarantine_rows:
                 q_df = pd.DataFrame(quarantine_rows).rename(
@@ -717,10 +613,10 @@ def main() -> None:
                 )
                 st.dataframe(q_df, use_container_width=True, hide_index=True)
             else:
-                st.markdown('<div class="cd-empty">No records in quarantine.</div>', unsafe_allow_html=True)
+                st.markdown('<div class="nb-empty-box">No records in quarantine.</div>', unsafe_allow_html=True)
 
         with tab_reports:
-            st.markdown('<div class="cd-section-label">Generated Reports & Draft Emails</div>', unsafe_allow_html=True)
+            st.markdown('<div class="nb-section-title">Generated Reports & Draft Emails</div>', unsafe_allow_html=True)
             for label, report_path in REPORT_FILES:
                 with st.expander(f"{label} — {report_path.as_posix()}", expanded=(report_path.name == "DIAGNOSIS.md")):
                     if report_path.exists():
@@ -735,7 +631,7 @@ def main() -> None:
                         st.markdown(content)
                     else:
                         st.markdown(
-                            f'<div class="cd-empty">File not found: {html.escape(report_path.as_posix())}. '
+                            f'<div class="nb-empty-box">File not found: {html.escape(report_path.as_posix())}. '
                             f'Run scripts/make_reports.py to generate it.</div>',
                             unsafe_allow_html=True,
                         )
