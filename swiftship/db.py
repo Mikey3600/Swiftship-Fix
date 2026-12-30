@@ -40,6 +40,17 @@ CREATE TABLE IF NOT EXISTS quarantine (
     raw_record TEXT NOT NULL,
     reason TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS exceptions (
+    exception_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    type TEXT NOT NULL,
+    subtype TEXT NOT NULL,
+    order_id TEXT NOT NULL,
+    carrier TEXT NOT NULL,
+    tier TEXT NOT NULL,
+    impact_cents INTEGER NOT NULL,
+    evidence TEXT NOT NULL
+);
 """
 
 
