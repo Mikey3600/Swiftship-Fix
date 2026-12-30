@@ -86,7 +86,11 @@ def test_generated_reports_match_database_entities_and_dollars(tmp_path: Path) -
         found_dollars = DOLLAR_RE.findall(text)
 
         assert found_orders or found_invoices, f"{name} has no cited IDs"
-        assert found_dollars, f"{name} has no cited dollar figures"
+        if name == "customer_update":
+            assert not found_dollars, f"{name} must not contain dollar figures: {found_dollars}"
+            assert not found_invoices, f"{name} must not contain invoice IDs: {found_invoices}"
+        else:
+            assert found_dollars, f"{name} has no cited dollar figures"
 
         for oid in found_orders:
             assert oid in valid_orders, f"{name}: order ID {oid!r} not in DB"
